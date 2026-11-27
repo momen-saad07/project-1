@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    internal class Calculator
+    {
+        public int y;
+        public int x;
+
+        public int Add()
+        {
+            return x + y;
+        }
+
+        public int Subtract()
+        {
+            return x - y;
+        }
+
+        public int Multiply()
+        {
+            return x * y;
+        }
+
+        public int Divide()
+        {
+            if (y == 0) throw new DivideByZeroException("Cannot divide by zero");
+            return x / y;
+        }
+    }
+}

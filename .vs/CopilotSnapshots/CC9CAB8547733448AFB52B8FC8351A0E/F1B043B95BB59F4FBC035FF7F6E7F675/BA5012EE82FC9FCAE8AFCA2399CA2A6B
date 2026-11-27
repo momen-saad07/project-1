@@ -1,0 +1,75 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Drawing;
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ConsoleApp1
+{
+    internal class MyForm : Form
+    {
+        private Calculator calculator;
+        private Label resultLabel;
+
+        public MyForm()
+        {
+            // Initialize Calculator instance so MyForm can use it
+            calculator = new Calculator();
+
+            Width = 400;
+            Height = 300;
+            Text = "Calculatur";
+            try
+            {
+                this.Icon = new Icon(@"J:\c#\x.ico");
+            }
+            catch { }
+
+            // Add controls to the form
+            Label xLabel = new Label();
+            xLabel.Text = "X:";
+            xLabel.Location = new System.Drawing.Point(20, 20);
+            xLabel.AutoSize = true;
+            Controls.Add(xLabel);
+
+            TextBox xInput = new TextBox();
+            xInput.Location = new System.Drawing.Point(80, 20);
+            xInput.Width = 100;
+            Controls.Add(xInput);
+
+            Label yLabel = new Label();
+            yLabel.Text = "Y:";
+            yLabel.Location = new System.Drawing.Point(20, 60);
+            yLabel.AutoSize = true;
+            Controls.Add(yLabel);
+
+            TextBox yInput = new TextBox();
+            yInput.Location = new System.Drawing.Point(80, 60);
+            yInput.Width = 100;
+            Controls.Add(yInput);
+
+            Button addButton = new Button();
+            addButton.Text = "Add";
+            addButton.Location = new System.Drawing.Point(20, 100);
+            addButton.Click += (sender, e) =>
+            {
+                if (int.TryParse(xInput.Text, out int x) && int.TryParse(yInput.Text, out int y))
+                {
+                    calculator.x = x;
+                    calculator.y = y;
+                    resultLabel.Text = "Result: " + (calculator.x + calculator.y).ToString();
+                }
+            };
+            Controls.Add(addButton);
+
+            resultLabel = new Label();
+            resultLabel.Text = "Result: ";
+            resultLabel.Location = new System.Drawing.Point(20, 140);
+            resultLabel.AutoSize = true;
+            Controls.Add(resultLabel);
+        }
+    }
+}

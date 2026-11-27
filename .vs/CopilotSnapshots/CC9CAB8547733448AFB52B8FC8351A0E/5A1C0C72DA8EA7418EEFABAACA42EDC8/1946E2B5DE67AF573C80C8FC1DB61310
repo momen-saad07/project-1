@@ -1,0 +1,132 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Drawing;
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ConsoleApp1
+{
+    internal class MyForm : Form
+    {
+
+        private TextBox txtDisplay;
+        private double firstNum = 0;
+        private char operation;
+        public MyForm()
+        {
+            Width = 400;
+            Height = 300;
+            Text = "Calculatur";
+            this.Icon = new Icon(@"J:\c#\x.ico");
+            SetupControls();
+        }
+        public void SetupControls()
+        {
+
+             this.txtDisplay = new TextBox();
+             txtDisplay.Location = new Point(30, 20);
+             txtDisplay.Size = new Size(280, 30);
+             txtDisplay.Font = new Font("Cairo", 14);
+             txtDisplay.ReadOnly = true;
+             this.Controls.Add(txtDisplay);
+
+            Button btn1 = new Button();
+            btn1.Text = "1";
+            btn1.Location = new Point(70, 70);
+            btn1.Size = new Size(60, 40);
+            btn1.Click += (sender, e) => { txtDisplay.Text += "1"; }; // حدث الضغط
+            this.Controls.Add(btn1);
+
+            Button btn2 = new Button();
+            btn2.Text = "2";
+            btn2.Location = new Point(140, 70);
+            btn2.Size = new Size(60, 40);
+            btn2.Click += (sender, e) => { txtDisplay.Text += "2"; }; // حدث الضغط
+            this.Controls.Add(btn2);
+
+            Button btn3 = new Button();
+            btn3.Text = "3";
+            btn3.Location = new Point(210, 70);
+            btn3.Size = new Size(60, 40);
+            btn3.Click += (sender, e) => { txtDisplay.Text += "3"; }; // حدث الضغط
+            this.Controls.Add(btn3);
+
+            Button btn4 = new Button();
+            btn4.Text = "4";
+            btn4.Location = new Point(70, 140);
+            btn4.Size = new Size(60, 40);
+            btn4.Click += (sender, e) => { txtDisplay.Text += "4"; }; // حدث الضغط
+            this.Controls.Add(btn4);
+
+            Button btn5 = new Button();
+            btn5.Text = "5";
+            btn5.Location = new Point(140, 140);
+            btn5.Size = new Size(60, 40);
+            btn5.Click += (sender, e) => { txtDisplay.Text += "5"; }; // حدث الضغط
+            this.Controls.Add(btn5);
+
+            Button btn6 = new Button();
+            btn6.Text = "6";
+            btn6.Location = new Point(210, 140);
+            btn6.Size = new Size(60, 40);
+            btn6.Click += (sender, e) => { txtDisplay.Text += "6"; }; // حدث الضغط
+            this.Controls.Add(btn6);
+
+            Button btn7 = new Button();
+            btn7.Text = "7";
+            btn7.Location = new Point(70, 210);
+            btn7.Size = new Size(60, 40);
+            btn7.Click += (sender, e) => { txtDisplay.Text += "7"; }; // حدث الضغط
+            this.Controls.Add(btn7);
+
+            Button btn8 = new Button();
+            btn8.Text = "8";
+            btn8.Location = new Point(140, 210);
+            btn8.Size = new Size(60, 40);
+            btn8.Click += (sender, e) => { txtDisplay.Text += "8"; }; // حدث الضغط
+            this.Controls.Add(btn8);
+
+            Button btn9 = new Button();
+            btn9.Text = "9";
+            btn9.Location = new Point(210, 210);
+            btn9.Size = new Size(60, 40);
+            btn9.Click += (sender, e) => { txtDisplay.Text += "9"; }; // حدث الضغط
+            this.Controls.Add(btn9);
+
+            Button btn0 = new Button();
+            btn0.Text = "0";
+            btn0.Location = new Point(140, 280);
+            btn0.Size = new Size(60, 40);
+            btn0.Click += (sender, e) => { txtDisplay.Text += "0"; }; // حدث الضغط
+            this.Controls.Add(btn0);
+
+            Button btnPlus = new Button();
+            btnPlus.Text = "+";
+            btnPlus.Location = new Point(190, 70);
+            btnPlus.Size = new Size(60, 40);
+            btnPlus.Click += (sender, e) =>
+            {
+                firstNum = double.Parse(txtDisplay.Text);
+                operation = '+';
+                txtDisplay.Clear();
+            };
+
+        }
+        private void BtnEqual_Click(object sender, EventArgs e)
+        {
+            double secondNum = double.Parse(txtDisplay.Text);
+
+            Calculator calculator = new Calculator();
+            calculator.x = firstNum;
+            calculator.y = secondNum;
+            calculator.op = operation;
+
+            // هنا استدعي دالة الحساب اللي جوه كلاس Calculator واعرض الناتج
+            // txtDisplay.Text = calculator.Calculate().ToString();
+        }
+
+    }
+}

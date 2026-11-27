@@ -1,0 +1,9 @@
+J:\c#\ConsoleApp1\ConsoleApp1\bin\Debug\ConsoleApp1.exe
+J:\c#\ConsoleApp1\ConsoleApp1\bin\Debug\ConsoleApp1.exe.config
+J:\c#\ConsoleApp1\ConsoleApp1\obj\Debug\ConsoleApp1.csproj.AssemblyReference.cache
+J:\c#\ConsoleApp1\ConsoleApp1\obj\Debug\ConsoleApp1.Frist.resources
+J:\c#\ConsoleApp1\ConsoleApp1\obj\Debug\ConsoleApp1.csproj.GenerateResource.cache
+J:\c#\ConsoleApp1\ConsoleApp1\obj\Debug\ConsoleApp1.csproj.CoreCompileInputs.cache
+J:\c#\ConsoleApp1\ConsoleApp1\obj\Debug\ConsoleApp1.exe
+J:\c#\ConsoleApp1\ConsoleApp1\obj\Debug\ConsoleApp1.pdb
+J:\c#\ConsoleApp1\ConsoleApp1\bin\Debug\ConsoleApp1.pdb

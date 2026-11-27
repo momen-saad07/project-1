@@ -1,0 +1,26 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Drawing;
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ConsoleApp1
+{
+    internal class MyForm : Form
+    {
+        
+        
+        public MyForm()
+        {
+            Width = 400;
+            Height = 300;
+            Text = "Calculatur";
+            this.Icon = new Icon(@"J:\c#\x.ico");
+        }
+
+        public 
+    }
+}
